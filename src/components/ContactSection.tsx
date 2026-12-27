@@ -20,20 +20,36 @@ export const ContactSection: React.FC = () => {
         <IdCardVisual isFlipped={true} showLanyard={true} />
       </div>
 
-      {/* Royal Blue Footer Band Matching Site Theme */}
-      <div className="relative z-40 w-full bg-[#1D3C8A] text-[#F6F5F0] px-6 sm:px-10 md:px-16 py-10 sm:py-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="font-serif-editorial font-light text-4xl sm:text-5xl md:text-[54px] leading-[1.08] tracking-[-0.02em] text-[#F6F5F0]">
-            {portfolioData.contact.headlinePrefix}{' '}
-            <span className="italic text-white">{portfolioData.contact.headlineItalic}</span>
-          </h2>
+      {/* Royal Blue Footer Band with Smooth Wave Top Edge */}
+      <div className="relative z-40 w-full">
+        <svg
+          viewBox="0 0 1440 96"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          className="block w-full h-12 sm:h-16 md:h-20 -mb-[1px]"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 54C240 12 480 92 720 48C960 4 1200 76 1440 36V96H0V54Z"
+            fill="#1D3C8A"
+          />
+        </svg>
 
-          <p className="mt-3 font-serif-editorial text-base sm:text-lg text-[#D7E0F4] max-w-lg mx-auto leading-relaxed">
-            {portfolioData.contact.subtitle}
-          </p>
+        <div className="w-full bg-[#1D3C8A] text-[#F6F5F0] px-6 sm:px-10 md:px-16 pt-4 pb-10 sm:pb-12">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="font-serif-editorial font-light text-4xl sm:text-5xl md:text-[54px] leading-[1.08] tracking-[-0.02em] text-[#F6F5F0]">
+              {portfolioData.contact.headlinePrefix}{' '}
+              <span className="italic text-white">{portfolioData.contact.headlineItalic}</span>
+            </h2>
 
-          <div className="mt-7 font-mono-tech text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-[#A5B8E3]">
-            {portfolioData.meta.footerTagline}
+            <p className="mt-3 font-serif-editorial text-base sm:text-lg text-[#D7E0F4] max-w-lg mx-auto leading-relaxed">
+              {portfolioData.contact.subtitle}
+            </p>
+
+            <div className="mt-7 font-mono-tech text-[9px] sm:text-[10px] tracking-[0.26em] uppercase text-[#A5B8E3]">
+              {portfolioData.meta.footerTagline}
+            </div>
           </div>
         </div>
       </div>
