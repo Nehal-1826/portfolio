@@ -81,57 +81,79 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
         },
       });
 
-      // 1. Hero -> About (Identity Check): glide smoothly from right (+23vw) to left (-22vw)
+      // 1. Hero -> About (Identity Check): pendulum arc swing from right (+23vw) to left (-22vw)
       const tlAbout = gsap.timeline({
         scrollTrigger: {
           trigger: '#about',
           start: 'top bottom',
           end: 'top 15%',
-          scrub: 1.2,
+          scrub: 1.15,
           invalidateOnRefresh: true,
         },
       });
 
-      tlAbout.fromTo(
-        el,
-        {
-          x: () => window.innerWidth * 0.23,
-          y: 0,
-        },
-        {
-          x: () => -window.innerWidth * 0.22,
-          y: () => window.innerHeight * 0.02,
-          ease: 'power2.inOut',
-          immediateRender: false,
-        }
-      );
+      tlAbout
+        .fromTo(
+          el,
+          { x: () => window.innerWidth * 0.23, y: 0 },
+          {
+            x: () => -window.innerWidth * 0.22,
+            y: () => window.innerHeight * 0.02,
+            ease: 'power2.inOut',
+            immediateRender: false,
+          },
+          0
+        )
+        .fromTo(
+          swing,
+          { rotation: 0 },
+          { rotation: 16, duration: 0.45, ease: 'power1.out', immediateRender: false },
+          0
+        )
+        .to(swing, { rotation: -4, duration: 0.3, ease: 'power1.inOut' }, 0.45)
+        .to(swing, { rotation: 0, duration: 0.25, ease: 'power2.out' }, 0.75);
 
-      // 2. About -> Skills & Projects: glide toward center and retract upward off-screen
+      // 2. About -> Skills & Projects: swing back across to the right (+20vw) then lift upward off-screen
       const tlWork = gsap.timeline({
         scrollTrigger: {
           trigger: '#skills',
           start: 'top 95%',
-          end: 'top 30%',
-          scrub: 1.1,
+          end: 'top 25%',
+          scrub: 1.15,
           invalidateOnRefresh: true,
         },
       });
 
-      tlWork.fromTo(
-        el,
-        {
-          x: () => -window.innerWidth * 0.22,
-          y: () => window.innerHeight * 0.02,
-          scale: 1,
-        },
-        {
-          x: 0,
-          y: () => -window.innerHeight * 0.95,
-          scale: 1,
-          ease: 'power2.inOut',
-          immediateRender: false,
-        }
-      );
+      tlWork
+        .fromTo(
+          el,
+          { x: () => -window.innerWidth * 0.22, y: () => window.innerHeight * 0.02, scale: 1 },
+          {
+            x: () => window.innerWidth * 0.2,
+            y: () => -window.innerHeight * 0.08,
+            duration: 0.55,
+            ease: 'power1.inOut',
+            immediateRender: false,
+          },
+          0
+        )
+        .to(
+          el,
+          {
+            x: () => window.innerWidth * 0.22,
+            y: () => -window.innerHeight * 0.95,
+            duration: 0.45,
+            ease: 'power2.in',
+          },
+          0.55
+        )
+        .fromTo(
+          swing,
+          { rotation: 0 },
+          { rotation: -14, duration: 0.4, ease: 'power1.out', immediateRender: false },
+          0
+        )
+        .to(swing, { rotation: 0, duration: 0.4, ease: 'power2.out' }, 0.4);
 
       // 3. Contact section: drop smoothly into center and flip 180deg to show back face
       ScrollTrigger.create({

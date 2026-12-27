@@ -45,24 +45,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready }) => {
           </motion.div>
 
           {/* Main Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.75, delay: 0.2 }}
-            className="font-serif-editorial font-light text-5xl sm:text-6xl md:text-[72px] leading-[1.06] tracking-[-0.02em] text-[#1A1A1A]"
-          >
-            <span className="block">Hello,</span>
-            <span className="block my-1">
+          <h1 className="font-serif-editorial font-light text-5xl sm:text-6xl md:text-[72px] leading-[1.06] tracking-[-0.02em] text-[#1A1A1A]">
+            <motion.span
+              initial={{ opacity: 0, y: 14 }}
+              animate={ready ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.08 }}
+              className="block"
+            >
+              Hello,
+            </motion.span>
+            <span className="block my-1 min-h-[1.15em]">
               <span
-                className={`font-script text-[1.18em] text-[#1D3C8A] inline-block pr-2 ${
+                className={`font-script text-[1.22em] text-[#1D3C8A] inline-block pr-3 ${
                   ready ? 'animate-write-reveal' : 'opacity-0'
                 }`}
               >
                 I&apos;m {portfolioData.profile.firstName}
               </span>
             </span>
-            <span className="block">{portfolioData.profile.shortRole}</span>
-          </motion.h1>
+            <motion.span
+              initial={{ opacity: 0, y: 14 }}
+              animate={ready ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.65, delay: 0.26 }}
+              className="block"
+            >
+              {portfolioData.profile.shortRole}
+            </motion.span>
+          </h1>
 
           {/* Intro Subtext */}
           <motion.p

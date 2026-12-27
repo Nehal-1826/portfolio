@@ -29,7 +29,7 @@
 }
 
 .font-script {
-  font-family: 'Alex Brush', cursive;
+  font-family: 'Great Vibes', cursive;
 }
 
 .font-mono-tech {
@@ -60,20 +60,24 @@
   background-size: 24px 24px;
 }
 
-/* Handwriting reveal animation */
+/* Handwriting ink reveal animation */
 @keyframes writeReveal {
   0% {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0.2;
+    clip-path: inset(-10% 100% -10% 0);
+    opacity: 0.15;
+  }
+  15% {
+    opacity: 1;
   }
   100% {
-    clip-path: inset(0 0% 0 0);
+    clip-path: inset(-10% -5% -10% 0);
     opacity: 1;
   }
 }
 
 .animate-write-reveal {
-  animation: writeReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  animation: writeReveal 1.35s cubic-bezier(0.25, 0.8, 0.25, 1) 0.55s forwards;
 }
 
 /* Laser scan sweep */

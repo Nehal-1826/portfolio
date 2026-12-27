@@ -95,7 +95,7 @@ export const IdentitySection: React.FC = () => {
                 style={{
                   opacity: fieldsRevealed ? 1 : 0,
                   transform: fieldsRevealed ? 'translateY(0)' : 'translateY(14px)',
-                  transitionDelay: `${idx * 100}ms`,
+                  transitionDelay: `${idx * 150}ms`,
                 }}
               >
                 <div className="font-mono-tech text-[9px] tracking-[0.2em] uppercase text-[#8A8882] mb-1.5">
