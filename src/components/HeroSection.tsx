@@ -67,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready }) => {
               initial={{ opacity: 0, y: 14 }}
               animate={ready ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.26 }}
-              className="block"
+              className="block italic font-light text-[0.94em] tracking-[-0.015em]"
             >
               {portfolioData.profile.shortRole}
             </motion.span>
