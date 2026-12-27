@@ -23,15 +23,15 @@ export const ContactSection: React.FC = () => {
       {/* Royal Blue Footer Band with Smooth Wave Top Edge */}
       <div className="relative z-40 w-full">
         <svg
-          viewBox="0 0 1440 96"
+          viewBox="0 0 1440 60"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
-          className="block w-full h-12 sm:h-16 md:h-20 -mb-[1px]"
+          className="block w-full h-9 sm:h-12 md:h-14 -mb-[1px]"
           aria-hidden="true"
         >
           <path
-            d="M0 76C540 84 900 8 1440 18V96H0V76Z"
+            d="M0 34C480 60 960 2 1440 28V60H0V34Z"
             fill="#1D3C8A"
           />
         </svg>
