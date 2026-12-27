@@ -14,37 +14,7 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
   const swingRef = useRef<HTMLDivElement>(null);
   const [isFlipped, setIsFlipped] = useState(false);
 
-  // Initial drop-in pendulum swing after preloader finishes
-  useEffect(() => {
-    if (!ready || !wrapperRef.current || !swingRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        wrapperRef.current,
-        { y: -420, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.25,
-          ease: 'elastic.out(1, 0.72)',
-        }
-      );
-
-      gsap.fromTo(
-        swingRef.current,
-        { rotation: -9 },
-        {
-          rotation: 0,
-          duration: 1.6,
-          ease: 'elastic.out(1.1, 0.45)',
-        }
-      );
-    });
-
-    return () => ctx.revert();
-  }, [ready]);
-
-  // GPU-composited scroll-driven trajectory across Hero -> About -> Work -> Contact
+  // Unified drop-in + GPU-composited scroll-driven trajectory
   useEffect(() => {
     if (!ready || !wrapperRef.current || !swingRef.current) return;
 
@@ -54,17 +24,36 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
       const el = wrapperRef.current!;
       const swing = swingRef.current!;
 
-      // Anchor at viewport center; all motion uses GPU transforms (x, y)
+      // Place off-screen top-right immediately before dropping in (never top-left)
       gsap.set(el, {
         left: '50%',
         top: '50%',
         xPercent: -50,
         yPercent: -50,
         x: () => window.innerWidth * 0.23,
-        y: 0,
+        y: () => -window.innerHeight * 0.9,
+        opacity: 1,
+        scale: 1,
       });
 
-      // Velocity-reactive pendulum tilt
+      // Drop-in from top-right with lanyard pendulum swing
+      const dropTween = gsap.to(el, {
+        y: 0,
+        duration: 1.15,
+        ease: 'elastic.out(1, 0.78)',
+      });
+
+      const swingDropTween = gsap.fromTo(
+        swing,
+        { rotation: -8 },
+        {
+          rotation: 0,
+          duration: 1.5,
+          ease: 'elastic.out(1.1, 0.45)',
+        }
+      );
+
+      // Velocity-reactive pendulum tilt during scroll
       const quickRotate = gsap.quickTo(swing, 'rotation', {
         duration: 0.65,
         ease: 'power3.out',
@@ -156,7 +145,7 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
         .to(swing, { rotation: 0, duration: 0.4, ease: 'power2.out' }, 0.4);
 
       // 3. Contact section: drop smoothly into center and flip 180deg to show back face
-      ScrollTrigger.create({
+      const flipTrigger = ScrollTrigger.create({
         trigger: '#contact',
         start: 'top 62%',
         end: 'bottom bottom',
@@ -191,7 +180,10 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
       );
 
       return () => {
+        dropTween.kill();
+        swingDropTween.kill();
         velocityTracker.kill();
+        flipTrigger.kill();
         tlAbout.kill();
         tlWork.kill();
         tlContact.kill();
@@ -233,8 +225,12 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
       ref={wrapperRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="hidden lg:block fixed z-30 pointer-events-auto cursor-grab active:cursor-grabbing"
-      style={{ transformOrigin: 'top center' }}
+      className="hidden lg:block fixed left-1/2 top-1/2 z-30 pointer-events-auto cursor-grab active:cursor-grabbing"
+      style={{
+        transformOrigin: 'top center',
+        opacity: 0,
+        transform: 'translate(calc(-50% + 23vw), -150%)',
+      }}
     >
       <div ref={swingRef} style={{ transformOrigin: 'top center', perspective: '1000px' }}>
         <IdCardVisual isFlipped={isFlipped} showLanyard={true} />
