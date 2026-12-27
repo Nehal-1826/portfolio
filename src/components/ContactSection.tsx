@@ -31,7 +31,7 @@ export const ContactSection: React.FC = () => {
           aria-hidden="true"
         >
           <path
-            d="M0 54C240 12 480 92 720 48C960 4 1200 76 1440 36V96H0V54Z"
+            d="M0 76C540 84 900 8 1440 18V96H0V76Z"
             fill="#1D3C8A"
           />
         </svg>
