@@ -112,7 +112,7 @@ export const IdCardVisual: React.FC<IdCardVisualProps> = ({
                   alt={portfolioData.profile.firstName}
                   loading="eager"
                   decoding="async"
-                  className="w-full h-full object-cover object-[50%_42%] brightness-[1.02] contrast-[1.03] saturate-[1.04]"
+                  className="w-full h-full object-cover object-[50%_56%] brightness-[1.02] contrast-[1.03] saturate-[1.04]"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center text-[#8A8882] gap-2">
