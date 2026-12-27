@@ -56,7 +56,10 @@ export const IdentitySection: React.FC = () => {
       <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left Column: Scanner Frame (where the FloatingIdBadge settles on desktop) */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
-          <div className="relative w-[310px] sm:w-[340px] h-[470px] sm:h-[500px] flex items-center justify-center">
+          <div
+            id="identity-scanner-frame"
+            className="relative w-[320px] sm:w-[336px] h-[464px] sm:h-[476px] flex items-center justify-center"
+          >
             {/* Top Scanner Labels */}
             <div className="absolute top-0 left-0 right-0 flex items-center justify-between font-mono-tech text-[9px] tracking-[0.2em] uppercase text-[#8A8882]">
               <span>IDENTITY CHECK</span>

@@ -70,12 +70,19 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
         },
       });
 
-      // 1. Hero -> About (Identity Check): pendulum arc swing from right (+23vw) to left (-22vw)
+      const getScannerX = () => {
+        const frame = document.getElementById('identity-scanner-frame');
+        if (!frame) return -window.innerWidth * 0.25;
+        const rect = frame.getBoundingClientRect();
+        return rect.left + rect.width / 2 - window.innerWidth / 2;
+      };
+
+      // 1. Hero -> About (Identity Check): pendulum arc swing from right (+23vw) to exact scanner frame center
       const tlAbout = gsap.timeline({
         scrollTrigger: {
           trigger: '#about',
           start: 'top bottom',
-          end: 'top 15%',
+          end: 'top top',
           scrub: 1.15,
           invalidateOnRefresh: true,
         },
@@ -86,8 +93,8 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
           el,
           { x: () => window.innerWidth * 0.23, y: 0 },
           {
-            x: () => -window.innerWidth * 0.22,
-            y: () => window.innerHeight * 0.02,
+            x: () => getScannerX(),
+            y: 0,
             ease: 'power2.inOut',
             immediateRender: false,
           },
@@ -116,7 +123,7 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
       tlWork
         .fromTo(
           el,
-          { x: () => -window.innerWidth * 0.22, y: () => window.innerHeight * 0.02, scale: 1 },
+          { x: () => getScannerX(), y: 0, scale: 1 },
           {
             x: () => window.innerWidth * 0.2,
             y: () => -window.innerHeight * 0.08,
