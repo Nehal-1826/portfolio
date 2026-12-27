@@ -144,13 +144,22 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
         )
         .to(swing, { rotation: 0, duration: 0.4, ease: 'power2.out' }, 0.4);
 
-      // 3. Contact section: drop smoothly into center and flip 180deg to show back face
+      // 3. Contact section: drop in showing FRONT face for ~1.1s, then flip 180deg to BACK face
+      let flipDelay: gsap.core.Tween | null = null;
+
       const flipTrigger = ScrollTrigger.create({
         trigger: '#contact',
-        start: 'top 62%',
+        start: 'top 52%',
         end: 'bottom bottom',
-        onEnter: () => setIsFlipped(true),
-        onLeaveBack: () => setIsFlipped(false),
+        onEnter: () => {
+          flipDelay?.kill();
+          setIsFlipped(false);
+          flipDelay = gsap.delayedCall(1.1, () => setIsFlipped(true));
+        },
+        onLeaveBack: () => {
+          flipDelay?.kill();
+          setIsFlipped(false);
+        },
       });
 
       const tlContact = gsap.timeline({
@@ -183,6 +192,7 @@ export const FloatingIdBadge: React.FC<FloatingIdBadgeProps> = ({ ready }) => {
         dropTween.kill();
         swingDropTween.kill();
         velocityTracker.kill();
+        flipDelay?.kill();
         flipTrigger.kill();
         tlAbout.kill();
         tlWork.kill();
