@@ -105,14 +105,14 @@ export const IdCardVisual: React.FC<IdCardVisualProps> = ({
             </div>
 
             {/* Portrait Frame */}
-            <div className="my-2 w-full h-[212px] sm:h-[230px] rounded-xl overflow-hidden bg-white border border-[#E2DFD7] flex items-end justify-center relative">
+            <div className="my-2 w-full h-[212px] sm:h-[230px] rounded-xl overflow-hidden bg-white border border-[#E2DFD7] flex items-center justify-center relative">
               {portfolioData.profile.avatarUrl ? (
                 <img
                   src={portfolioData.profile.avatarUrl}
                   alt={portfolioData.profile.firstName}
                   loading="eager"
                   decoding="async"
-                  className="w-full h-full object-contain object-bottom brightness-[1.02] contrast-[1.03] saturate-[1.04]"
+                  className="w-full h-full object-cover object-[50%_78%] brightness-[1.02] contrast-[1.03] saturate-[1.04]"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center text-[#8A8882] gap-2">
